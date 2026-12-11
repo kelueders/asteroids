@@ -11,3 +11,15 @@ class Shot(CircleShape):
 
     def update(self, dt):
         self.position += self.velocity * dt
+
+        # Remove the shot once it has completely left the screen
+        if self.is_off_screen():
+            self.kill()
+
+    def is_off_screen(self):
+        return (
+            self.position.x < -self.radius
+            or self.position.x > SCREEN_WIDTH + self.radius
+            or self.position.y < -self.radius
+            or self.position.y > SCREEN_HEIGHT + self.radius
+        )
