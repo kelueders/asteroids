@@ -32,3 +32,30 @@
    ```bash
    python main.py
    ```
+
+## Controls
+
+| Key | Action |
+|---|---|
+| `W` | Move forward |
+| `S` | Move backward |
+| `A` | Turn left |
+| `D` | Turn right |
+| `Space` | Shoot (hold to keep firing) |
+| `R` | Restart after a game over |
+
+Flying off one edge of the screen brings you back on the opposite side.
+
+## Scoring
+
+Smaller asteroids are worth more points:
+
+| Asteroid | Points |
+|---|---|
+| Large | 20 |
+| Medium | 50 |
+| Small | 100 |
+
+Shooting a large or medium asteroid splits it into two smaller ones. Small asteroids are destroyed. The game ends when an asteroid hits your ship.
+
+Your high score is saved in `highscore.txt` in the project folder. Delete that file to reset it.
