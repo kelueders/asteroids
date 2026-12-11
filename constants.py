@@ -13,3 +13,13 @@ PLAYER_SHOOT_SPEED = 500
 PLAYER_SHOOT_COOLDOWN = 0.3  # seconds
 
 SHOT_RADIUS = 5
+
+# Points for each asteroid kind (1 = smallest); smaller asteroids are harder to hit
+ASTEROID_POINTS = {1: 100, 2: 50, 3: 20}
+
+SCORE_FONT_SIZE = 36
+SCORE_POSITION = (20, 20)
+
+GAME_OVER_TITLE_SIZE = 120
+GAME_OVER_SCORE_SIZE = 48
+GAME_OVER_DIM = 180  # 0 = no dimming, 255 = solid black

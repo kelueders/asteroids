@@ -13,6 +13,9 @@ class Asteroid(CircleShape):
     def update(self, dt):
         self.position += self.velocity * dt
 
+    def points(self):
+        return ASTEROID_POINTS[self.radius // ASTEROID_MIN_RADIUS]
+
     def split(self):
         self.kill()
         if self.radius <= ASTEROID_MIN_RADIUS:
