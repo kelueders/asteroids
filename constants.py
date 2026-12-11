@@ -23,3 +23,5 @@ SCORE_POSITION = (20, 20)
 GAME_OVER_TITLE_SIZE = 120
 GAME_OVER_SCORE_SIZE = 48
 GAME_OVER_DIM = 180  # 0 = no dimming, 255 = solid black
+
+HIGH_SCORE_FILE = "highscore.txt"

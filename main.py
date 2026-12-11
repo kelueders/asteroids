@@ -6,6 +6,7 @@ from asteroidfield import AsteroidField
 from shot import Shot
 from score import Score
 from gameover import GameOverScreen
+from highscore import HighScore
 
 def new_game(updatables):
     # Clear out everything from the previous game (every game object is in updatables)
@@ -37,6 +38,7 @@ def main():
 
     # Create objects
     player, score = new_game(updatables)
+    high_score = HighScore()
     game_over_screen = GameOverScreen()
     game_over = False
 
@@ -56,7 +58,7 @@ def main():
 
         # Once the player has died, freeze the game and show the game over screen
         if game_over:
-            game_over_screen.draw(screen, score.value)
+            game_over_screen.draw(screen, score.value, high_score)
             pygame.display.flip()
             clock.tick(60)
             continue
@@ -72,6 +74,7 @@ def main():
         for asteroid in asteroids:
             if asteroid.collision_check(player):
                 game_over = True
+                high_score.submit(score.value)
                 break
 
             for shot in shots:
