@@ -42,6 +42,10 @@ class Player(CircleShape):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         self.position += forward * PLAYER_SPEED * dt
 
+        # Wrap around to the opposite side when the ship's center crosses an edge
+        self.position.x %= SCREEN_WIDTH
+        self.position.y %= SCREEN_HEIGHT
+
     def shoot(self):
         if self.shoot_timer > 0:
             return
